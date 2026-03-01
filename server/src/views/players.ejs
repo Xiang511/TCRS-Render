@@ -18,10 +18,6 @@
 
   <script src="/js/DataTables/js/jquery.dataTables.min.js"></script>
 
-  <!-- fixed col -->
-  <link rel="stylesheet" href=https://cdn.datatables.net/fixedcolumns/4.3.0/css/fixedColumns.dataTables.min.css">
-  <script src="https://cdn.datatables.net/fixedcolumns/4.3.0/js/dataTables.fixedColumns.min.js"></script>
-  <!-- fixed col -->
 
   <!-- DataTables Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -29,145 +25,13 @@
 </head>
 
 <body>
-  <section class="nav-bg">
-    <a href="https://SiteStates.com" title="站長工具" style="display: none;">
-      <img src="https://SiteStates.com/show/image/33556.jpg" border="0" />
-    </a>
-    <input type="checkbox" id="menu-switch">
-    <header class="main-header">
-      <div class="logo">
-        <a href="/">
-          TCRS
-        </a>
-      </div>
-      <label for="menu-switch" class="hb icon">
-        <i class='bx bx-menu open'></i>
-        <i class='bx bx-x close'></i>
-      </label>
-      <nav class="main-nav">
-        <a class="click" href="/"><i class='bx bx-home-alt-2'></i> 首頁</a>
-        <a class="click" href="/players"><i class='bx bx-trophy mr-1'></i> 生涯紀錄</a>
-        <a class="click" href="/players/leaderboard"><i class='bx bx-bar-chart-alt-2 mr-1'></i> 天梯紀錄</a>
-        <a class="click" href="/players/badges"><i class='bx bx-badge-check mr-1'></i> 徽章紀錄</a>
-        <a class="click" href="/players/pathoflegend/Rankings"><i class='bx bx-crown mr-1'></i> 分析圖表</a>
-        <a class="click" href="/users/profile"><% if (user) { %><i class='bx bx-smile'></i> 關於我<% } else { %><i class='bx bx-ghost'></i> 登入<% } %></a>
-      </nav>
-    </header>
-  </section>
+  <%- include('layout/header') %>
   <div class="container">
     <h1><%= title %> <img class="leaderboardTitleIcon" src="/img/battle.png" alt=""></h1>
 
-    <div class="info-section">
-      <!-- 季度選擇器 -->
-      <div class="season-selector">
-        <label for="seasonSelect">選擇季度：</label>
-        <select id="seasonSelect">
-          <% availableSeasons.forEach(function(season) { %>
-          <option value="<%= season %>" <%= currentSeason === season ? 'selected' : '' %>>
-            <%= season %>
-          </option>
-          <% }); %>
-        </select>
-      </div>
+    <%- include('layout/season-selector') %>
 
-      <div>
-        <p class="info-text">
-          <% if (players.length > 0) { %>
-          更新時間: <%= players[0].time %> | 資料筆數: <%= players.length %>
-          <% } else { %>
-          目前沒有資料
-          <% } %>
-        </p>
-      </div>
-    </div>
-
-    <div class="compare-section">
-      <input id="searchitem1" type="text" placeholder="使用'+'來增加關鍵字 Ex: xiake+DANY">
-      <button class="btn" onclick="multiSearch()">比較</button>
-    </div>
-
-
-    <!-- 載入覆蓋層 -->
-    <div id="loadingOverlay" class="loading-overlay">
-      <div class="loading-spinner">
-        <div class="spinner"></div>
-        <p class="loading-text">載入中...</p>
-      </div>
-    </div>
-
-    <!-- 骨架屏 -->
-    <div id="skeletonScreen" class="skeleton-screen">
-      <div class="skeleton-table">
-        <div class="skeleton-header">
-          <div class="skeleton-cell" style="width: 15%;"></div>
-          <div class="skeleton-cell" style="width: 8%;"></div>
-          <div class="skeleton-cell" style="width: 8%;"></div>
-          <div class="skeleton-cell" style="width: 8%;"></div>
-          <div class="skeleton-cell" style="width: 8%;"></div>
-          <div class="skeleton-cell" style="width: 8%;"></div>
-          <div class="skeleton-cell" style="width: 8%;"></div>
-          <div class="skeleton-cell" style="width: 8%;"></div>
-          <div class="skeleton-cell" style="width: 8%;"></div>
-        </div>
-        <div class="skeleton-body">
-          <div class="skeleton-row" style="animation-delay: 0s;">
-            <div class="skeleton-cell" style="width: 15%;"></div>
-            <div class="skeleton-cell" style="width: 8%;"></div>
-            <div class="skeleton-cell" style="width: 8%;"></div>
-            <div class="skeleton-cell" style="width: 8%;"></div>
-            <div class="skeleton-cell" style="width: 8%;"></div>
-            <div class="skeleton-cell" style="width: 8%;"></div>
-            <div class="skeleton-cell" style="width: 8%;"></div>
-            <div class="skeleton-cell" style="width: 8%;"></div>
-            <div class="skeleton-cell" style="width: 8%;"></div>
-          </div>
-          <div class="skeleton-row" style="animation-delay: 0.1s;">
-            <div class="skeleton-cell" style="width: 15%;"></div>
-            <div class="skeleton-cell" style="width: 8%;"></div>
-            <div class="skeleton-cell" style="width: 8%;"></div>
-            <div class="skeleton-cell" style="width: 8%;"></div>
-            <div class="skeleton-cell" style="width: 8%;"></div>
-            <div class="skeleton-cell" style="width: 8%;"></div>
-            <div class="skeleton-cell" style="width: 8%;"></div>
-            <div class="skeleton-cell" style="width: 8%;"></div>
-            <div class="skeleton-cell" style="width: 8%;"></div>
-          </div>
-          <div class="skeleton-row" style="animation-delay: 0.2s;">
-            <div class="skeleton-cell" style="width: 15%;"></div>
-            <div class="skeleton-cell" style="width: 8%;"></div>
-            <div class="skeleton-cell" style="width: 8%;"></div>
-            <div class="skeleton-cell" style="width: 8%;"></div>
-            <div class="skeleton-cell" style="width: 8%;"></div>
-            <div class="skeleton-cell" style="width: 8%;"></div>
-            <div class="skeleton-cell" style="width: 8%;"></div>
-            <div class="skeleton-cell" style="width: 8%;"></div>
-            <div class="skeleton-cell" style="width: 8%;"></div>
-          </div>
-          <div class="skeleton-row" style="animation-delay: 0.3s;">
-            <div class="skeleton-cell" style="width: 15%;"></div>
-            <div class="skeleton-cell" style="width: 8%;"></div>
-            <div class="skeleton-cell" style="width: 8%;"></div>
-            <div class="skeleton-cell" style="width: 8%;"></div>
-            <div class="skeleton-cell" style="width: 8%;"></div>
-            <div class="skeleton-cell" style="width: 8%;"></div>
-            <div class="skeleton-cell" style="width: 8%;"></div>
-            <div class="skeleton-cell" style="width: 8%;"></div>
-            <div class="skeleton-cell" style="width: 8%;"></div>
-          </div>
-          <div class="skeleton-row" style="animation-delay: 0.4s;">
-            <div class="skeleton-cell" style="width: 15%;"></div>
-            <div class="skeleton-cell" style="width: 8%;"></div>
-            <div class="skeleton-cell" style="width: 8%;"></div>
-            <div class="skeleton-cell" style="width: 8%;"></div>
-            <div class="skeleton-cell" style="width: 8%;"></div>
-            <div class="skeleton-cell" style="width: 8%;"></div>
-            <div class="skeleton-cell" style="width: 8%;"></div>
-            <div class="skeleton-cell" style="width: 8%;"></div>
-            <div class="skeleton-cell" style="width: 8%;"></div>
-          </div>
-        </div>
-      </div>
-    </div>
+    <%- include('layout/loading') %>
 
 
     <!-- 顯示玩家列表 -->
@@ -212,11 +76,7 @@
     <script src="https://SiteStates.com/show/js_text/49bcb5c0fd457f7a07d5fba4e343a5bf" type="text/javascript"></script>
     <a href="/joinus" class="joinus">沒看到你的資料? 加入我們</a>
   </div>
-  <footer class="footer">
-    <p>&copy; <%= new Date().getFullYear() %> TCRS - Taiwan ClashRoyale Ranking System</p>
-    <p>Made with ❤️ by Xiang</p>
-    <span><i class='bx bx-show'></i><%=  Pageviews.map(c=>c.count) %>次瀏覽</span>
-  </footer>
+  <%- include('layout/footer') %>
 
   <script src="/js/datatable.js"></script>
   <script>
