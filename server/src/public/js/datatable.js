@@ -38,12 +38,12 @@ $(document).ready(function () {
 });
 
 // 多條件搜尋（DataTables 2.x 寫法）
+let searchitem1 = document.getElementById("searchitem1");
 function multiSearch() {
-    let table = DataTable.instances[0]; // 取得第一個 DataTable 實例
-
+    let table = $('#myTable').DataTable();
     $.fn.dataTable.ext.search.push(
         function (settings, data, dataIndex) {
-            var name = data[0].toLowerCase();
+            var name = data[1].toLowerCase();
             var searchTerms = searchitem1.value.toLowerCase().split('+');
             for (let subTerm of searchTerms) {
                 if (name.includes(subTerm.trim())) {
@@ -79,30 +79,5 @@ const onlineSpan_result = onlineSpan_txt.substring(text.length - 4);
 
 
 
-let searchitem1 = document.getElementById("searchitem1");
 
 
-function multiSearch() {
-
-    $(document).ready(function () {
-        var table = $('#myTable').DataTable(); // 確保這裡的表格ID為'myTable'
-
-        $.fn.dataTable.ext.search.push(
-            function (settings, data, dataIndex) {
-                var name = data[0].toLowerCase();
-                var searchTerms = searchitem1.value.toLowerCase().split('+'); // 使用單一搜尋框，分隔符號為'+'
-
-                // 檢查是否有任何子搜尋詞符合
-                for (let subTerm of searchTerms) {
-                    if (name.includes(subTerm.trim())) {
-                        return true;
-                    }
-                }
-                return false;
-            }
-        );
-
-        table.draw();
-    });
-
-}
